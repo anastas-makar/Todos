@@ -85,6 +85,7 @@
     <string name="add_action_description">Добавить</string>
     <string name="edit_list_item">Редактировать список</string>
     <string name="diamond_path">Алмазный путь</string>
+    <string name="diamond_path_notification">Алмазный путь, есть уведомление</string>
     <string name="add_tag">Добавить тег</string>
     <string name="manage_tags">Управление тегами</string>
     <string name="hide_tag">Скрыть</string>

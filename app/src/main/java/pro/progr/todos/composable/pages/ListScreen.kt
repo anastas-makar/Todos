@@ -68,7 +68,8 @@ fun ListScreen(
     drawerState: DrawerState,
     cardsListViewModel: CardsListViewModel,
     commonListsViewModel: ListsViewModel,
-    tagsViewModel: TagsViewModel) {
+    tagsViewModel: TagsViewModel,
+    hasOwlNotification: Boolean = false) {
 
     LaunchedEffect(Unit) {
         cardsListViewModel.deleteEmptyNotes()
@@ -118,7 +119,8 @@ fun ListScreen(
                             commonListsViewModel,
                             tagsViewModel,
                             cardsListViewModel,
-                            drawerState)
+                            drawerState,
+                            hasOwlNotification)
                     }
                 },
                 content = { innerPadding ->

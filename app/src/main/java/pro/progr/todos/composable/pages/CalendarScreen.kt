@@ -45,7 +45,8 @@ fun CalendarScreen(
     drawerState: DrawerState,
     cardsListViewModel: CardsListViewModel,
     commonListsViewModel: ListsViewModel,
-    tagsViewModel: TagsViewModel) {
+    tagsViewModel: TagsViewModel,
+    hasOwlNotification: Boolean = false) {
     LaunchedEffect(Unit) {
         cardsListViewModel.flushNotesSearch()
         cardsListViewModel.deleteEmptyNotes()
@@ -68,7 +69,8 @@ fun CalendarScreen(
                             commonListsViewModel,
                             tagsViewModel,
                             cardsListViewModel,
-                            drawerState)
+                            drawerState,
+                            hasOwlNotification)
                     }
                 },
                 content = { innerPadding ->

@@ -33,7 +33,8 @@ fun TodosNavigation(
                              content : @Composable () -> Unit) -> Unit,
     externalNavController: NavHostController,
     diamondViewModel : DiamondViewModel,
-    component: TodosComponent
+    component: TodosComponent,
+    hasOwlNotification: Boolean = false
 ) {
 
     val drawerState = rememberDrawerState(DrawerValue.Closed)
@@ -63,7 +64,8 @@ fun TodosNavigation(
                 drawerState = drawerState,
                 cardsListViewModel = cardsListViewModel,
                 commonListsViewModel = commonListsViewModel,
-                tagsViewModel = tagsViewModel
+                tagsViewModel = tagsViewModel,
+                hasOwlNotification = hasOwlNotification
             )
 
         }
@@ -78,7 +80,8 @@ fun TodosNavigation(
                 drawerState = drawerState,
                 cardsListViewModel = cardsListViewModel,
                 commonListsViewModel = commonListsViewModel,
-                tagsViewModel = tagsViewModel
+                tagsViewModel = tagsViewModel,
+                hasOwlNotification = hasOwlNotification
             )
         }
 

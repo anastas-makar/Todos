@@ -26,7 +26,7 @@ android {
         buildConfigField("String", "API_BASE_URL", "\"${localProperties["API_BASE_URL"]}\"")
         buildConfigField("String", "API_KEY", "\"${localProperties["API_KEY"]}\"")
 
-        version = "0.0.4-alpha"
+        version = "0.0.5-alpha"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -124,7 +124,7 @@ publishing {
 
             groupId = "pro.progr"
             artifactId = "todos"
-            version = "0.0.4-alpha"
+            version = "0.0.5-alpha"
         }
     }
     repositories {

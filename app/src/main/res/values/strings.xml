@@ -85,6 +85,7 @@
     <string name="add_action_description">Add</string>
     <string name="edit_list_item">Edit list</string>
     <string name="diamond_path">Diamond path</string>
+    <string name="diamond_path_notification">Diamond path, notification available</string>
     <string name="add_tag">Add tag</string>
     <string name="manage_tags">Manage tags</string>
     <string name="hide_tag">Hide</string>
