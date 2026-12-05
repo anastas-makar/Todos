@@ -10,7 +10,7 @@ import pro.progr.diagnostics.Diagnostics
 import pro.progr.diagnostics.NoOpDiagnostics
 import pro.progr.todos.api.SyncApiException
 import pro.progr.authapi.AuthInterface
-import pro.progr.todos.BuildConfig
+import pro.progr.todos.TodosConfig
 import pro.progr.todos.SyncRepository
 import pro.progr.todos.TagsRepository
 import pro.progr.todos.api.TodosNetworkFactory
@@ -20,11 +20,13 @@ import pro.progr.personalcrypto.PersonalCrypto
 suspend fun doTodoSyncWork(
     applicationContext: Context,
     auth: AuthInterface,
-    personalCrypto: PersonalCrypto
+    personalCrypto: PersonalCrypto,
+    config: TodosConfig
 ): ListenableWorker.Result = doTodoSyncWork(
     applicationContext,
     auth,
     personalCrypto,
+    config,
     NoOpDiagnostics
 )
 
@@ -32,12 +34,13 @@ suspend fun doTodoSyncWork(
     applicationContext: Context,
     auth: AuthInterface,
     personalCrypto: PersonalCrypto,
+    config: TodosConfig,
     diagnostics: Diagnostics
 ): ListenableWorker.Result = try {
     diagnostics.breadcrumb("todos_sync: background_started")
     val api = TodosNetworkFactory.todosApi(
-        baseUrl = BuildConfig.API_BASE_URL,
-        isDebug = BuildConfig.DEBUG,
+        baseUrl = config.apiBaseUrl,
+        isDebug = false,
         auth = auth
     )
 

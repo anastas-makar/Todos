@@ -9,6 +9,7 @@ import pro.progr.diamondapi.AccumulateInterface
 import pro.progr.diamondapi.ExchangeInterface
 import pro.progr.personalcrypto.PersonalCrypto
 import pro.progr.todos.SyncRepository
+import pro.progr.todos.TodosConfig
 import pro.progr.todos.api.TodosApiService
 import javax.inject.Singleton
 
@@ -52,6 +53,9 @@ interface TodosComponent {
 
         @BindsInstance
         fun diagnostics(diagnostics: Diagnostics): Builder
+
+        @BindsInstance
+        fun todosConfig(config: TodosConfig): Builder
 
         fun appModule(appModule: AppModule): Builder
 

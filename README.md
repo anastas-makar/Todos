@@ -47,6 +47,9 @@ breadcrumbs по этапам, а неожиданные ошибки фонов
 События не содержат текст заметок, идентификаторы пользователя, токены или тела
 запросов и ответов.
 
-Для сборки обновлённого артефакта сначала опубликуйте `pro.progr:todos:0.0.3-alpha`
-в локальный Maven-репозиторий, затем соберите основное приложение с этой версией.
-Модуль зависит от `pro.progr:diagnostics:0.1.0-alpha` из GitHub Packages.
+Публикуемый Maven-артефакт: `pro.progr:todos:0.0.6-alpha`. Перед следующим изменением увеличьте версию в `app/build.gradle.kts`; workflow публикует именно её в GitHub Packages. Модуль зависит от `pro.progr:diagnostics:0.1.0-alpha` из GitHub Packages.
+
+
+### Runtime API configuration
+
+The host application supplies `TodosConfig(apiBaseUrl)` through the module's Dagger component builder. The URL must use HTTPS and end with `/`. Service endpoints are not embedded in this library's AAR. GitHub Actions publishes the release artifact to GitHub Packages using `GITHUB_TOKEN`; private dependency packages must grant this repository read access.

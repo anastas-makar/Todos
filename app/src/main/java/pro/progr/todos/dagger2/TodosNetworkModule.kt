@@ -12,6 +12,7 @@ import retrofit2.Converter
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import javax.inject.Singleton
+import pro.progr.todos.TodosConfig
 import pro.progr.todos.BuildConfig
 import pro.progr.todos.api.TodosNetworkFactory
 import javax.inject.Named
@@ -20,7 +21,7 @@ import javax.inject.Named
 object TodosNetworkModule {
 
     @Provides @Singleton @Named("baseUrl")
-    fun provideBaseUrl(): String = BuildConfig.API_BASE_URL
+    fun provideBaseUrl(config: TodosConfig): String = config.apiBaseUrl
 
     @Provides @Singleton
     fun provideGson(): Gson = GsonBuilder().create()
