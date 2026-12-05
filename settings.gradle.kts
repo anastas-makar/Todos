@@ -10,9 +10,6 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven {
-            url = uri("file:C:\\Users\\KNS\\StudioProjects\\flow\\flow\\build\\repo")
-        }
 
         maven {
             url = uri("https://maven.pkg.github.com/anastas-makar/DiamondApi")
@@ -40,6 +37,14 @@ dependencyResolutionManagement {
 
         maven {
             url = uri("https://maven.pkg.github.com/anastas-makar/Diagnostics")
+            credentials {
+                username = System.getenv("GITHUB_USERNAME")
+                password = System.getenv("GITHUB_TOKEN")
+            }
+        }
+
+        maven {
+            url = uri("https://maven.pkg.github.com/anastas-makar/Flow")
             credentials {
                 username = System.getenv("GITHUB_USERNAME")
                 password = System.getenv("GITHUB_TOKEN")
