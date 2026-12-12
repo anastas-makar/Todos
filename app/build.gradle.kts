@@ -14,7 +14,7 @@ android {
         minSdk = 26
         targetSdk = 36
 
-        version = "0.0.6-alpha"
+        version = "0.1.0-alpha"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -109,7 +109,7 @@ publishing {
         create<MavenPublication>("release") {
             groupId = "pro.progr"
             artifactId = "todos"
-            version = "0.0.6-alpha"
+            version = "0.1.0-alpha"
             afterEvaluate { from(components["release"]) }
         }
     }

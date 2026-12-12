@@ -11,6 +11,10 @@ import androidx.work.WorkManager
 import java.util.concurrent.TimeUnit
 
 object SyncWorkerSetup {
+    fun cancelBackgroundSync(context: Context) {
+        WorkManager.getInstance(context.applicationContext).cancelUniqueWork("bg_sync")
+    }
+
     inline fun <reified T> enqueueBackgroundSync(context: Context) where T : ListenableWorker {
         val constraints = Constraints.Builder()
             .setRequiredNetworkType(NetworkType.CONNECTED)

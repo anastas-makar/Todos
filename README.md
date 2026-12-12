@@ -47,7 +47,7 @@ breadcrumbs по этапам, а неожиданные ошибки фонов
 События не содержат текст заметок, идентификаторы пользователя, токены или тела
 запросов и ответов.
 
-Публикуемый Maven-артефакт: `pro.progr:todos:0.0.6-alpha`. Перед следующим изменением увеличьте версию в `app/build.gradle.kts`; workflow публикует именно её в GitHub Packages. Модуль зависит от `pro.progr:diagnostics:0.1.0-alpha` из GitHub Packages.
+Публикуемый Maven-артефакт: `pro.progr:todos:0.1.0-alpha`. Перед следующим изменением увеличьте версию в `app/build.gradle.kts`; workflow публикует именно её в GitHub Packages. Модуль зависит от `pro.progr:diagnostics:0.1.0-alpha` из GitHub Packages.
 
 
 ### Runtime API configuration
