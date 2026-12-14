@@ -66,7 +66,10 @@ fun ScheduleEditorDialog(
         mutableStateOf(initial.pattern.days[1]?.longValue?.toString() ?: "1")
     }
     var sinceText by remember(initial) {
-        mutableStateOf(initial.dates?.since?.let { LocalDate.ofEpochDay(it).toString() } ?: "")
+        mutableStateOf(
+            initial.dates?.since?.let { LocalDate.ofEpochDay(it).toString() }
+                ?: LocalDate.now().toString()
+        )
     }
     var tillText by remember(initial) {
         mutableStateOf(initial.dates?.till?.let { LocalDate.ofEpochDay(it).toString() } ?: "")

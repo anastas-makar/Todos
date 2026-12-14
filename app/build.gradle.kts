@@ -14,7 +14,7 @@ android {
         minSdk = 26
         targetSdk = 36
 
-        version = "0.1.0-alpha"
+        version = "0.1.1-alpha"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -97,7 +97,7 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp")
     implementation("com.squareup.okhttp3:logging-interceptor")
 
-    implementation("pro.progr:flow:2.0.0-alpha")
+    implementation("pro.progr:flow:2.0.1-alpha")
     api("pro.progr:diamond-api:4.0.0-alpha")
     implementation("pro.progr:auth-api:0.0.3-alpha")
     implementation("pro.progr:personal-crypto:0.0.1-alpha")
@@ -109,7 +109,7 @@ publishing {
         create<MavenPublication>("release") {
             groupId = "pro.progr"
             artifactId = "todos"
-            version = "0.1.0-alpha"
+            version = "0.1.1-alpha"
             afterEvaluate { from(components["release"]) }
         }
     }
