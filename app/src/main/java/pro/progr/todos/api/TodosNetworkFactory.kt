@@ -22,22 +22,30 @@ object TodosNetworkFactory {
         isDebug: Boolean,
         auth: AuthInterface
     ): OkHttpClient = OkHttpClient.Builder()
-        // сначала подписание
-        .addInterceptor(signingInterceptor(auth))
-        // потом логирование, чтобы лог видел уже подписанные заголовки
-        .addInterceptor(loggingInterceptor(isDebug))
-        .addInterceptor(UnauthorizedInterceptor(auth))
-        .build()
+            .followSslRedirects(false)
+                .addInterceptor { chain ->
+                if (!chain.request().url.isHttps) throw java.io.IOException("HTTPS required")
+                chain.proceed(chain.request())
+            }
+            // сначала подписание
+            .addInterceptor(signingInterceptor(auth))
+            // потом логирование, чтобы лог видел уже подписанные заголовки
+            .addInterceptor(loggingInterceptor(isDebug))
+            .addInterceptor(UnauthorizedInterceptor(auth))
+            .build()
 
     fun retrofit(
         baseUrl: String,
         client: OkHttpClient,
         converterFactory: Converter.Factory = GsonConverterFactory.create(GsonBuilder().create())
-    ): Retrofit = Retrofit.Builder()
-        .baseUrl(baseUrl)
-        .client(client)
-        .addConverterFactory(converterFactory)
-        .build()
+    ): Retrofit {
+        require(baseUrl.startsWith("https://")) { "Todos API endpoint must use HTTPS" }
+        return Retrofit.Builder()
+            .baseUrl(baseUrl)
+            .client(client)
+            .addConverterFactory(converterFactory)
+            .build()
+    }
 
     fun todosApi(
         baseUrl: String,
